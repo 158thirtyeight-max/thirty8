@@ -28,13 +28,14 @@ class TripTrackingSection extends ConsumerStatefulWidget {
 }
 
 class _TripTrackingSectionState extends ConsumerState<TripTrackingSection> {
-  late final TripPing _channel;
+  late final TripOpsChannel _channel;
   Timer? _ticker;
 
   @override
   void initState() {
     super.initState();
-    _channel = ref.read(tripPingFactoryProvider)(
+    _channel = TripOpsChannel(
+      ref.read(supabaseProvider),
       widget.tripId,
       () {
         if (mounted) ref.invalidate(tripTrackingProvider(widget.tripId));
